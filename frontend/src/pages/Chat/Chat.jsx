@@ -52,7 +52,7 @@ function Contact({ user, selected, preview, unreadCount, onSelect }) {
             </div>
 
             {unreadCount > 0 && (
-                <span className={styles.badge} aria-label={`${unreadCount} unread messages`}>
+                <span className={styles.badge}>
                     {unreadCount}
                 </span>
             )}

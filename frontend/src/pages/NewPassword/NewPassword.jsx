@@ -12,7 +12,10 @@ function NewPassword() {
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
-        if (!token) return;
+        if (!token) {
+            return;
+        }
+        
         const controller = new AbortController();
         let expiryTimer;
 
@@ -27,7 +30,10 @@ function NewPassword() {
                 });
                 if (response.ok) {
                     const { expiresInMs } = await response.json();
-                    if (controller.signal.aborted) return;
+                    if (controller.signal.aborted) {
+                        return;
+                    }
+
                     status = "invalid";
                     if (expiresInMs > 0) {
                         status = "valid";
@@ -41,7 +47,9 @@ function NewPassword() {
             } catch {
                 status = "error";
             }
-            if (!controller.signal.aborted) setCheckedLink({ token, status });
+            if (!controller.signal.aborted) {
+                setCheckedLink({ token, status });
+            }
         }
 
         checkLink();
@@ -106,8 +114,12 @@ function NewPassword() {
     if (!token || (checkedLink?.token === token && checkedLink.status === "invalid")) {
         return <div><p>This reset link is invalid or expired.</p><Link to="/forgot-password">Request a new link</Link></div>;
     }
-    if (checkedLink?.token !== token) return <p>Checking reset link…</p>;
-    if (checkedLink.status === "error") return <p>Could not check the reset link. Refresh to try again.</p>;
+    if (checkedLink?.token !== token) {
+        return <p>Checking reset link…</p>;
+    }
+    if (checkedLink.status === "error") {
+        return <p>Could not check the reset link. Refresh to try again.</p>;
+    }
 
     return (
         <form className={styles.form} onSubmit={handleSubmit}>

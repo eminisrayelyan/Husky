@@ -90,8 +90,6 @@ function ForgotPassword() {
                         autoComplete="email"
                         onChange={handleInputChange}
                         className={`${styles.input} ${emailError ? styles["input-error"] : ""}`}
-                        aria-invalid={Boolean(emailError)}
-                        aria-describedby={emailError ? "email-error" : undefined}
                         required
                     />
 

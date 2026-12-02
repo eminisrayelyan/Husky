@@ -19,7 +19,9 @@ async function signUpController(req, res, next) {
 
 function startSession(req, userId, callback) {
     req.session.regenerate((error) => {
-        if (error) return callback(error);
+        if (error) {
+            return callback(error);
+        }
 
         req.session.userId = userId;
         req.session.save(callback);

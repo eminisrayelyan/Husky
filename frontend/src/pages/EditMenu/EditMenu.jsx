@@ -151,7 +151,6 @@ function MenuList({
                             <button
                                 type="button"
                                 className={styles.editButton}
-                                aria-label={`Edit ${item.name}`}
                                 disabled={disabled}
                                 onClick={() => onEdit(item)}
                             >
@@ -161,7 +160,6 @@ function MenuList({
                             <button
                                 type="button"
                                 className={styles.removeButton}
-                                aria-label={`Remove ${item.name}`}
                                 disabled={disabled || hasChildren}
                                 title={hasChildren ? "Remove child items first" : undefined}
                                 onClick={() => onRemove(item.id)}
@@ -464,7 +462,7 @@ function EditMenu() {
     }
 
     return (
-        <main className={styles.page} aria-label="Edit menu">
+        <main className={styles.page}>
             <div className={styles.panel}>
                 <form
                     className={styles.sidebar}
@@ -488,8 +486,6 @@ function EditMenu() {
                             value={name}
                             disabled={busy}
                             onChange={handleNameChange}
-                            aria-invalid={Boolean(nameError)}
-                            aria-describedby={nameError ? "menu-name-error" : undefined}
                             required
                         />
 
@@ -520,7 +516,7 @@ function EditMenu() {
                         disabled={busy}
                     >
                         {saving ? "Saving..." : submitLabel}
-                        <span aria-hidden="true">›</span>
+                        <span>›</span>
                     </button>
 
                     {editingId && (
@@ -537,7 +533,6 @@ function EditMenu() {
 
                 <section
                     className={styles.menu}
-                    aria-label="Menu items"
                 >
                     {loading && <p>Loading menu...</p>}
                     {deleting && <p>Deleting item...</p>}
